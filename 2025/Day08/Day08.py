@@ -1,4 +1,4 @@
-import heapq
+import heapq, time
 class box:
     def __init__(self,pts):
         pts = pts.split(",")
@@ -57,6 +57,7 @@ def applyLink(chains,links):
     return c
 
     
+start = time.time()
 ex = False
 link = "Day08ex.txt"
 connections = 10
@@ -74,7 +75,8 @@ for i in range(len(boxes)):
         A = boxes[i]
         B = boxes[j]
         d = A.getDist(B)
-        heapq.heappush(links,[d,A,B])
+        links.append([d,A,B])
+heapq.heapify(links)
 chains = []
 for i in range(connections):
     applyLink(chains,links)
@@ -85,3 +87,5 @@ part2 = 0;
 while(len(chains[0]) != len(boxes)):
     part2 = applyLink(chains,links)
 print(part2[1].x * part2[2].x)
+end = time.time()
+print(str(end-start)+ " s")
