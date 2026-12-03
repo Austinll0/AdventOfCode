@@ -1,3 +1,5 @@
+import time
+start = time.time()
 trees = []
 with open("Day03in.txt") as f:
     line = f.readline();
@@ -32,5 +34,7 @@ for x1 in range(len(trees)):
             t4 = [t2[0]-dy,t2[1]+dx]
             if t4 in trees:
                 count2 += 1
+end = time.time()
 print(count)
 print(count2)
+print("Time: ", end - start)
