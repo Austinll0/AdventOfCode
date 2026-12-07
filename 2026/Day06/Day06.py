@@ -1,4 +1,5 @@
 import time
+start = time.time()
 class light:
     def __init__(self,k,v):
         self.n = k
@@ -131,4 +132,6 @@ if slope(goals[0],goals[2]) != slope(targets[0],targets[2]):
 while slope(goals[0],goals[1]) != slope(targets[0],targets[1]):
     goals = rotate(goals)
 goals = translate(goals,targets)
+end = time.time()
 print(goals[3])
+print("Time:",end-start,"s")
